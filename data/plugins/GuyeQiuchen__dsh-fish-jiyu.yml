@@ -2,5 +2,5 @@ url: https://github.com/GuyeQiuchen/dsh-fish-jiyu
 name: GuyeQiuchen/dsh-fish-jiyu
 category: session
 description:
-  en: 'Linear-projection context compaction: near history stays verbatim, mid history becomes one fact line per block, far history keeps only keywords plus seq pointers. Every projection is rebuilt from the raw session log, so it never accumulates no matter how often it runs; anything cut stays recallable by seq or keyword.'
-  zh: '线性投影压缩：近段保留原文、中段每块一条事实行、远段只留关键词加 seq 指针。每次投影都从会话原始日志重建，压多少次都不会变重；压掉的内容可按 seq 或关键词取回。'
+  en: Deterministic context compaction that never calls a model to summarize. Each round re-projects the history from the original log by position into three bands (full text, then two fact lines, then a keyword line), and the oldest blocks keep only a seq pointer; every block is demoted at most one tier over its whole life, so there is no summary of a summary and nothing snowballs. Lines that already entered the window are reused byte for byte, so the prompt cache prefix survives. Folded text stays searchable, pageable by seq, listable and inspectable through four tools, and the report counts tokens dropped, ranges repointed and mid-turn overflow.
+  zh: 确定性上下文压缩，不做模型摘要调用。每次按位置把历史重新投影成三档（原文、两行事实、关键词行），最老的块只留一行 seq 指针；每块一生只降一档，不会出现摘要的摘要。已进过窗口的行逐字节沿用，前缀缓存不失效；被折进去的原文仍可检索、按 seq 翻页。
